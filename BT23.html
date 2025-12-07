@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thay đổi màu nền ngẫu nhiên</title>
+  <style>
+    body {
+      text-align: center;
+      padding: 50px;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.5s; /* hiệu ứng mượt khi đổi màu */
+    }
+    h1 {
+      margin-bottom: 40px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #333;
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1); /* hiệu ứng phóng to khi hover */
+    }
+  </style>
+</head>
+<body>
+  <h1>Nhấn nút để đổi màu nền</h1>
+  <button onclick="changeBackground()">Đổi màu nền</button>
+
+  <script>
+    function getRandomColor() {
+      // Tạo mã màu hex ngẫu nhiên
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function changeBackground() {
+      document.body.style.backgroundColor = getRandomColor();
+    }
+  </script>
+</body>
+</html>

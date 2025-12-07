@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Nhúng âm thanh</title>
+</head>
+<body style="text-align:center; background:#e8f5e9;">
+  <h2>CHÀO MỪNG BẠN ĐẾN AUDIO</h2>
+  <audio controls>
+    <source src="/bt10/Như Quỳnh - Vùng Lá Me Bay (Anh Việt Thanh) - Thuy Nga.mp3" type="audio/mpeg">
+    Trình duyệt không hỗ trợ âm thanh.
+  </audio>
+  <p>File âm thanh có trình điều khiển phát nhạc.</p>
+  <a href="/bt10/index1.html">← Quay lại trang chính</a>
+
+  <script>
+    document.addEventListener('click', function(e) {
+      let note = document.createElement('span');
+      note.innerHTML = '🎵';
+      note.style.position = 'absolute';
+      note.style.left = e.pageX + 'px';
+      note.style.top = e.pageY + 'px';
+      note.style.fontSize = '24px';
+      note.style.animation = 'fly 1s ease-out';
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 1000);
+    });
+  </script>
+
+  <style>
+    @keyframes fly {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-50px); opacity: 0; }
+    }
+  </style>
+</body>
+</html>

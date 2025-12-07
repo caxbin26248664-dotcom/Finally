@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Re:wild — Demo Clone</title>
+  <meta name="description" content="A simplified HTML/CSS clone of rewild.org's homepage for learning and prototyping purposes." />
+  <style>
+    /* Reset-ish */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    a{color:inherit;text-decoration:none}
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Topbar */
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+    .brand{font-weight:700;font-size:20px}
+    nav ul{list-style:none;display:flex;gap:18px}
+    nav a{font-weight:600}
+    .cta{background:#1b7a4b;color:#fff;padding:10px 16px;border-radius:6px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;margin:28px 0}
+    .hero h1{font-size:38px;line-height:1.05}
+    .hero p{margin-top:12px;color:#444}
+    .hero .hero-cta{margin-top:18px}
+    .hero .card{background:#f5f7f6;padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(20,30,20,0.04)}
+
+    /* Stats grid */
+    .stats{display:flex;gap:14px;margin:28px 0}
+    .stat{flex:1;background:#fff;padding:18px;border-radius:10px;text-align:center;border:1px solid #eee}
+    .stat h3{font-size:20px}
+    .stat p{color:#666;margin-top:8px;font-size:13px}
+
+    /* Focal areas */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+    .tile{background:#fff;padding:18px;border-radius:10px;border:1px solid #eee}
+    .tile h4{margin-bottom:8px}
+
+    /* Footer */
+    footer{margin-top:40px;padding:24px 0;border-top:1px solid #eee}
+    .footer-grid{display:flex;flex-wrap:wrap;gap:12px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero h1{font-size:28px}
+      .container{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <header class="container topbar">
+    <div class="brand">Re:wild (Demo)</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#discover">Discover</a></li>
+        <li><a href="#take-action">Take Action</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="cta" href="#donate">Donate</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">We don't need to reinvent the planet. We need to rewild it.</h1>
+        <p>Re:wild protects and restores the wild. We do this because the solutions to our most pressing challenges — climate change, biodiversity loss and threats to human health — lie in nature.</p>
+        <div class="hero-cta">
+          <a class="cta" href="#donate">Donate</a>
+          <a href="#learn" style="margin-left:12px">Learn more</a>
+        </div>
+
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:200px">Join the Green for Good Challenge — take everyday steps to protect nature.</div>
+          <div class="card" style="min-width:200px">See how your contributions are helping—view impact reports.</div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Join the Green for Good Challenge!</h3>
+        <p style="font-size:14px;color:#555">Learn how to join the challenge and take everyday steps to protect the environment.</p>
+        <div style="margin-top:12px"><a href="#" class="cta">Become Green for Good</a></div>
+      </aside>
+    </section>
+
+    <section id="impact">
+      <h2 style="margin-bottom:12px">Together, we are making a difference.</h2>
+      <p style="color:#666;margin-bottom:10px">See how your contributions are helping us protect wildlife and restore ecosystems.</p>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><h3>590+ million</h3><p>acres in active conservation with partners</p></div>
+        <div class="stat" role="listitem"><h3>197+ million</h3><p>acres of new conservation areas being created</p></div>
+        <div class="stat" role="listitem"><h3>276</h3><p>threatened species being actively conserved</p></div>
+        <div class="stat" role="listitem"><h3>36,000+</h3><p>species benefiting</p></div>
+      </div>
+    </section>
+
+    <section id="focal-areas">
+      <h2>Focal Areas</h2>
+      <p style="color:#666;margin-bottom:14px">Bold, innovative solutions drive our work to protect and restore the wild.</p>
+      <div class="grid">
+        <article class="tile">
+          <h4>Wild Places</h4>
+          <p>Protect and restore our planet’s irreplaceable places.</p>
+        </article>
+        <article class="tile">
+          <h4>Wildlife</h4>
+          <p>Conserve and recover the world's most threatened species.</p>
+        </article>
+        <article class="tile">
+          <h4>Guardians</h4>
+          <p>Support and equip conservation guardians around the world.</p>
+        </article>
+        <article class="tile">
+          <h4>Movement</h4>
+          <p>Build a global movement to catalyze action at scale.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="action" style="margin-top:18px">
+      <h3>Take Action</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <a class="tile" href="#">Re:wild Your Campus</a>
+        <a class="tile" href="#">Action Funds</a>
+        <a class="tile" href="#">Re:wild Your Fridge</a>
+        <a class="tile" href="#">Partner with us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:flex-start">
+      <div>
+        <strong>Re:wild (Demo)</strong>
+        <p style="color:#666;margin-top:8px">Get exclusive stories, behind-the-scenes updates, and ways to help—delivered to your inbox.</p>
+      </div>
+      <div class="footer-grid">
+        <div><a href="#about">About Us</a></div>
+        <div><a href="#impact">Impact</a></div>
+        <div><a href="#discover">Discover</a></div>
+        <div><a href="#take-action">Take Action</a></div>
+      </div>
+    </div>
+    <div style="margin-top:18px;color:#999;font-size:13px">©2025 Re:wild. All Rights Reserved. — Demo clone for learning purposes.</div>
+  </footer>
+
+  <script>
+    // Small accessibility enhancement: keyboard focus visible for anchors
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Tab') document.documentElement.style.scrollBehavior='smooth';
+    });
+  </script>
+</body>
+</html>

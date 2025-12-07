@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReWild</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    :root{
+      --accent:#0C6035;
+      --accent-2:#05472C;
+      --muted:#6E7571;
+      --bg:#ffffff;
+      --max-w:1280px;
+      --radius:14px;
+      --ff-sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--ff-sans);color:#111;background:var(--bg);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    .site{max-width:var(--max-w);margin:0 auto;padding:32px 24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo{width:170px;height:46px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+    nav a{padding:10px 16px;border-radius:8px;font-weight:600;color:var(--accent-2);font-size:16px}
+    nav a:hover{background:rgba(6,41,27,0.08)}
+    .cta{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px}
+
+    .menu-toggle{display:none}
+    @media(max-width:900px){nav ul{display:none}.menu-toggle{display:block;font-size:22px}}
+
+    .hero{position:relative;margin:40px 0;border-radius:var(--radius);overflow:hidden;min-height:520px;display:flex;align-items:center}
+    .hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.90)}
+    .hero .content{position:relative;z-index:2;padding:64px 72px;max-width:760px;color:#ffffff}
+    .eyebrow{display:inline-block;background:rgba(4, 4, 4, 0.18);padding:8px 14px;border-radius:999px;margin-bottom:20px;font-weight:700;font-size:14px;letter-spacing:1px}
+    .hero h1{font-size:54px;line-height:1.05;margin-bottom:18px;font-weight:700}
+    .hero p{margin-bottom:22px;color:rgba(255,255,255,0.95);font-size:20px;max-width:550px}
+    .hero .actions{display:flex;gap:16px;margin-top:10px}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0}
+    .card{background:#fff;border-radius:var(--radius);box-shadow:0 14px 34px rgba(0,0,0,0.08);overflow:hidden;transition:transform .3s ease}
+    .card:hover{transform:translateY(-6px)}
+    .card .thumb{height:260px;background:#ddd}
+    .card .body{padding:22px}
+    .card h3{margin-bottom:10px;font-size:22px;font-weight:700;color:var(--accent-2)}
+    .card p{margin:0;color:var(--muted);font-size:15px}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:58px 0}
+    .two-col .media{height:380px;background:#eee;border-radius:var(--radius)}
+    .two-col h2{font-size:36px;margin-bottom:16px;color:var(--accent-2)}
+    .two-col ul{padding-left:20px;margin-top:12px}
+    .two-col li{margin-bottom:10px}
+    @media(max-width:900px){.two-col{grid-template-columns:1fr;gap:26px}}
+
+    .cta-banner{display:flex;align-items:center;justify-content:space-between;padding:30px;border-radius:var(--radius);background:linear-gradient(90deg,#f5fff6,#e6f3e9);gap:18px;margin:60px 0}
+    .cta-banner input{padding:14px;border-radius:12px;border:1px solid #e6e6e6;min-width:260px;font-size:15px}
+    .btn-primary{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px}
+
+    footer{margin-top:60px;padding-top:38px;border-top:1px solid #e5e5e5;color:var(--muted);font-size:15px}
+    .footer-grid{display:flex;justify-content:space-between;gap:36px}
+    .footer-grid div{min-width:200px}
+    @media(max-width:850px){.footer-grid{flex-direction:column}}
+
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo" style="background:none;padding:0">
+          <img src="/bt10/Screenshot 2025-11-07 at 08.31.00.png" alt="Logo" style="height: 80px; width:auto;" />
+        </div>
+        <div class="muted"></div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-expanded="false">☰</button>
+        <ul>
+          <li><a target="_blank" href="#home">Home</a></li>
+          <li><a target="_blank" href="#about">About</a></li>
+          <li><a target="_blank" href="#programs">Programs</a></li>
+          <li><a target="_blank" href="#news">News</a></li>
+          <li><a target="_blank" href="#get-involved">Get Involved</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="muted" href="#get-involved">Donate</a>
+        <a class="cta" href="#get-involved">Join</a>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="bg" style="background-image:url('/bt10/Screenshot 2025-11-07 at 08.24.51.png')"></div>
+      <div class="content">
+        <div class="eyebrow">Our Mission</div>
+        <h1>Protecting and restoring wilder landscapes</h1>
+        <p>A short, punchy subtitle about what the organization does.</p>
+        <div class="actions">
+          <a class="btn-primary" href="#get-involved">Take Action</a>
+          <a style="padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font-weight:700" href="#about">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Programs" id="programs">
+      <article class="card">
+        <div class="thumb" style="background-image:url('/bt10/Screenshot 2025-11-07 at 08.36.54.png');background-size:cover;background-position:center"></div>
+        <div class="body">
+          <h3>Program title</h3>
+          <p class="muted">Short description.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" style="background-image:url('/bt10/Screenshot 2025-11-07 at 08.41.05.png');background-size:cover;background-position:center"></div>
+        <div class="body">
+          <h3>Program title</h3>
+          <p class="muted">Short description.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" style="background-image:url('/bt10/Screenshot 2025-11-07 at 08.41.50.png');background-size:cover;background-position:center"></div>
+        <div class="body">
+          <h3>Program title</h3>
+          <p class="muted">Short description.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="two-col" id="about">
+      <div>
+        <h2>About our approach</h2>
+        <p class="muted">Explain the organization's approach.</p>
+        <ul>
+          <li>Key point one</li>
+          <li>Key point two</li>
+          <li>Key point three</li>
+        </ul>
+      </div>
+      <div class="media" style="background-image:url('images/about.jpg');background-size:cover;background-position:center"></div>
+    </section>
+
+    <section class="cta-banner" id="get-involved">
+      <div>
+        <strong>Stay informed — join our newsletter</strong>
+        <div class="muted">Monthly stories, updates, and ways to help.</div>
+      </div>
+      <form onsubmit="event.preventDefault();alert('Implement subscribe');">
+        <input type="email" placeholder="Email address" required />
+        <button class="btn-primary" type="submit">Subscribe</button>
+      </form>
+    </section>
+
+    <section style="margin-top:28px" id="news">
+      <h2>Latest news</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb" style="background-image:url('images/news1.jpg');background-size:cover;background-position:center"></div>
+          <div class="body">
+            <h3>News headline</h3>
+            <p class="muted">Short summary.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb" style="background-image:url('images/news2.jpg');background-size:cover;background-position:center"></div>
+          <div class="body">
+            <h3>News headline</h3>
+            <p class="muted">Short summary.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb" style="background-image:url('images/news3.jpg');background-size:cover;background-position:center"></div>
+          <div class="body">
+            <h3>News headline</h3>
+            <p class="muted">Short summary.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong>Organization Name</strong>
+          <p class="muted">Short footer sentence.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul style="list-style:none;padding:0;margin:0">
+            <li><a target="_blank" href="#about">About</a></li>
+            <li><a target="_blank" href="#programs">Programs</a></li>
+            <li><a target="_blank" href="#get-involved">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="muted">email@example.org<br/>+84 123 456 789</p>
+        </div>
+      </div>
+      <div style="margin-top:18px;color:var(--muted)">© <span id="year"></span> ReWild — All rights reserved</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if(toggle){
+      toggle.addEventListener('click', ()=>{
+        const open = navUl.style.display === 'flex';
+        navUl.style.display = open ? 'none' : 'flex';
+        toggle.setAttribute('aria-expanded', String(!open));
+      })
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rewild Việt Nam - Bảo tồn thiên nhiên</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      background: url('hero.jpg') center/cover no-repeat;
+      height: 75vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      font-size: 48px;
+      font-weight: bold;
+    }
+    nav {
+      background: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+    .section {
+      padding: 80px 12%;
+      background: white;
+      margin-bottom: 30px;
+      border-radius: 10px;
+    }
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    footer {
+      background: #111;
+      color: white;
+      padding: 40px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">REWILD</div>
+    <ul>
+      <li><a target="_blank" href="#about">Về chúng tôi</a></li>
+      <li><a target="_blank" href="#projects">Dự án</a></li>
+      <li><a target="_blank" href="#support">Hỗ trợ</a></li>
+      <li><a target="_blank" href="#contact">Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <header>Khôi phục thiên nhiên Việt Nam</header>
+
+  <section id="about" class="section">
+    <div class="title">Sứ mệnh của Rewild</div>
+    <p>Rewild hướng đến việc khôi phục hệ sinh thái hoang dã, bảo tồn các loài động vật quý hiếm và xây dựng một tương lai bền vững dựa trên sự cân bằng của thiên nhiên.</p>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="title">Dự án nổi bật</div>
+    <div class="grid">
+      <div class="card">Bảo tồn voi Tây Nguyên</div>
+      <div class="card">Phục hồi rừng ngập mặn Cà Mau</div>
+      <div class="card">Giám sát báo hoa mai</div>
+      <div class="card">Tái thả động vật hoang dã</div>
+    </div>
+  </section>
+
+  <section id="support" class="section">
+    <div class="title">Bạn có thể giúp gì?</div>
+    <p>Tham gia quyên góp, tình nguyện hoặc chia sẻ thông tin để lan tỏa thông điệp bảo tồn thiên nhiên.</p>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="title">Liên hệ</div>
+    <p>Email: contact@rewild-vietnam.org</p>
+    <p>Hotline: 0900 123 456</p>
+  </section>
+
+  <footer>
+    © 2025 Rewild Việt Nam — Chung tay phục hồi thiên nhiên
+  </footer>
+
+</body>
+</html>

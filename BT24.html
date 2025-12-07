@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thời gian và Countdown Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f0f0f0;
+      transition: background-color 0.5s;
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    .time-display {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #007BFF;
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .countdown {
+      margin-top: 30px;
+      font-size: 28px;
+      color: #FF5733;
+    }
+  </style>
+</head>
+<body>
+  <h1>Thời gian hiện tại & Countdown Timer</h1>
+  
+  <div class="time-display" id="currentTime">00:00:00</div>
+  
+  <button onclick="startCountdown()">Bắt đầu Countdown 10 giây</button>
+  
+  <div class="countdown" id="countdownTimer">10</div>
+
+  <script>
+    // Hiển thị thời gian hiện tại
+    function updateCurrentTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('currentTime').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    setInterval(updateCurrentTime, 1000); // Cập nhật mỗi giây
+    updateCurrentTime(); // Gọi ngay khi load trang
+
+    // Countdown Timer
+    let countdown;
+    function startCountdown() {
+      let timeLeft = 10; // 10 giây
+      document.getElementById('countdownTimer').textContent = timeLeft;
+      
+      // Dừng nếu countdown cũ vẫn đang chạy
+      if (countdown) clearInterval(countdown);
+
+      countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById('countdownTimer').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          alert("Hết thời gian!");
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

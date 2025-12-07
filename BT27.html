@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đồng hồ Cyberpunk Neon + Laser</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #0f0c29;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: #FF00FF;
+      font-size: 36px;
+      margin-bottom: 30px;
+      text-shadow:
+        0 0 5px #FF00FF,
+        0 0 10px #FF00FF,
+        0 0 20px #FF00FF;
+      z-index: 1;
+    }
+
+    #digitalClock {
+      font-size: 80px;
+      font-weight: bold;
+      color: #00FFFF;
+      letter-spacing: 10px;
+      text-shadow:
+        0 0 5px #00FFFF,
+        0 0 10px #00FFFF,
+        0 0 20px #00FFFF,
+        0 0 40px #0ff,
+        0 0 80px #0ff;
+      transition: all 0.5s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .colon {
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Hiệu ứng nền ánh sáng mượt */
+    .bg-glow {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(255,0,255,0.2), transparent 70%);
+      animation: glow 3s infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes glow {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+      50% { transform: scale(1.1) rotate(15deg); opacity: 0.5; }
+      100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+    }
+
+    /* Laser scan */
+    .laser {
+      position: absolute;
+      top: 50%;
+      left: -200px;
+      width: 200px;
+      height: 10px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,255,0.8), transparent);
+      filter: blur(4px);
+      animation: laserMove 2s linear infinite;
+      z-index: 3;
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    @keyframes laserMove {
+      0% { left: -200px; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="laser"></div>
+  <h1>Đồng hồ Cyberpunk</h1>
+  <div id="digitalClock">00<span class="colon">:</span>00<span class="colon">:</span>00</div>
+
+  <script>
+    function getRandomColor() {
+      const colors = ['#FF00FF', '#00FFFF', '#FF0000', '#00FF00', '#FFFF00', '#FF9900', '#00FF99'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+
+      // Dấu hai chấm nhấp nháy
+      document.getElementById('digitalClock').innerHTML =
+        `${hours}<span class="colon">:</span>${minutes}<span class="colon">:</span>${seconds}`;
+
+      // Thay đổi màu chữ neon mỗi giây
+      const color1 = getRandomColor();
+      const color2 = getRandomColor();
+      document.getElementById('digitalClock').style.color = color1;
+      document.getElementById('digitalClock').style.textShadow =
+        `0 0 5px ${color2},
+         0 0 10px ${color1},
+         0 0 20px ${color2},
+         0 0 40px ${color1},
+         0 0 80px ${color2}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bố cục 2 cột chuyển thành 1 cột</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+
+    .column {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .left {
+      background-color: #f0f8ff;
+    }
+
+    .right {
+      background-color: #e6ffe6;
+    }
+
+    /* --- Khi màn hình nhỏ hơn 768px --- */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Bố cục 2 cột → 1 cột khi màn hình nhỏ</h1>
+
+  <div class="container">
+    <div class="column left">
+      <h2>Cột trái</h2>
+      <p>Nội dung của cột trái. Khi màn hình nhỏ, phần này sẽ nằm trên cột phải.</p>
+    </div>
+    <div class="column right">
+      <h2>Cột phải</h2>
+      <p>Nội dung của cột phải. Khi màn hình nhỏ, phần này sẽ nằm dưới cột trái.</p>
+    </div>
+  </div>
+</body>
+</html>

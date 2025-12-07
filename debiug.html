@@ -1,0 +1,425 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReWild</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700&display=swap');
+
+    /* Reset + base */
+    :root{
+      --accent:#0C6035; /* deeper green */
+      --accent-2:#05472C; /* darker green */
+      --muted:#6E7571;
+      --bg:#ffffff;
+      --max-w:1280px; /* more wide like site */
+      --radius:14px;
+      --ff-sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--ff-sans);color:#111;background:var(--bg);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    /* Page container */
+    .site{max-width:var(--max-w);margin:0 auto;padding:32px 24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo{width:170px;height:46px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+    nav a{padding:10px 16px;border-radius:8px;font-weight:600;color:var(--accent-2);font-size:16px}
+    nav a:hover{background:rgba(6,41,27,0.08)}
+    .cta{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px}
+
+    /* Mobile toggle */
+    .menu-toggle{display:none}
+    @media(max-width:900px){nav ul{display:none}.menu-toggle{display:block;font-size:22px}}
+
+    /* Hero */
+    .hero{position:relative;margin:40px 0;border-radius:var(--radius);overflow:hidden;min-height:520px;display:flex;align-items:center}
+    .hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.90)}
+    .hero .content{position:relative;z-index:2;padding:64px 72px;max-width:760px;color:#ffffff}
+    .eyebrow{display:inline-block;background:rgba(4, 4, 4, 0.18);padding:8px 14px;border-radius:999px;margin-bottom:20px;font-weight:700;font-size:14px;letter-spacing:1px}
+    .hero h1{font-size:54px;line-height:1.05;margin-bottom:18px;font-weight:700}
+    .hero p{margin-bottom:22px;color:rgba(255,255,255,0.95);font-size:20px;max-width:550px}
+    .hero .actions{display:flex;gap:16px;margin-top:10px}
+
+    /* Feature cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0}
+    .card{background:#fff;border-radius:var(--radius);box-shadow:0 14px 34px rgba(0,0,0,0.08);overflow:hidden;transition:transform .3s ease}
+    .card:hover{transform:translateY(-6px)}
+    .card .thumb{height:260px;background:#ddd}
+    .card .body{padding:22px}
+    .card h3{margin-bottom:10px;font-size:22px;font-weight:700;color:var(--accent-2)}
+    .card p{margin:0;color:var(--muted);font-size:15px}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+    /* Two-column section */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:58px 0}
+    .two-col .media{height:380px;background:#eee;border-radius:var(--radius)}
+    .two-col h2{font-size:36px;margin-bottom:16px;color:var(--accent-2)}
+    .two-col ul{padding-left:20px;margin-top:12px}
+    .two-col li{margin-bottom:10px}
+    @media(max-width:900px){.two-col{grid-template-columns:1fr;gap:26px}}
+
+    /* CTA BANNER */
+    .cta-banner{display:flex;align-items:center;justify-content:space-between;padding:30px;border-radius:var(--radius);background:linear-gradient(90deg,#f5fff6,#e6f3e9);gap:18px;margin:60px 0}
+    .cta-banner input{padding:14px;border-radius:12px;border:1px solid #e6e6e6;min-width:260px;font-size:15px}
+    .btn-primary{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px}
+
+    /* Footer */
+    footer{margin-top:60px;padding-top:38px;border-top:1px solid #e5e5e5;color:var(--muted);font-size:15px}
+    .footer-grid{display:flex;justify-content:space-between;gap:36px}
+    .footer-grid div{min-width:200px}
+    @media(max-width:850px){.footer-grid{flex-direction:column}}
+
+    .muted{color:var(--muted)}
+  </style>
+</head>
+
+<div id="joinPopup" class="popup">
+  <div class="popup-content" style="max-width:500px; position:relative;">
+    <h2 style="margin-bottom:20px;color:#fff">Quyên góp cho ReWild</h2>
+
+    <!-- QR Image -->
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="/QR.jpeg" alt="QR Code" style="width:180px; height:180px; object-fit:contain; border-radius:12px;" />
+    </div>
+
+    <form id="joinForm" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="text" name="fullname" placeholder="Họ và tên" required style="padding:12px;border-radius:8px;border:none;font-size:15px"/>
+      <input type="date" name="dob" placeholder="Ngày tháng năm sinh" required style="padding:12px;border-radius:8px;border:none;font-size:15px"/>
+      <input type="tel" name="phone" placeholder="Số điện thoại" required style="padding:12px;border-radius:8px;border:none;font-size:15px"/>
+      <input type="email" name="email" placeholder="Email" required style="padding:12px;border-radius:8px;border:none;font-size:15px"/>
+      <textarea name="message" placeholder="Lời nhắn" rows="4" style="padding:12px;border-radius:8px;border:none;font-size:15px"></textarea>
+
+      <label style="font-size:14px; color:#fff;">
+        <input type="checkbox" name="policy" required style="margin-right:8px"/> 
+        Bạn đồng ý với chính sách và điều khoản của ReWild.
+
+      <button type="submit" class="btn-primary" style="margin-top:10px">Gửi</button>
+    </form>
+
+    <button class="close-btn" onclick="closeJoinPopup()" style="position:absolute;top:10px;right:10px;">✕</button>
+  </div>
+</div>
+
+<style>
+.popup {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.popup-content {
+  background:#0a6f37;
+  padding:30px 35px;
+  border-radius:12px;
+  color:#fff;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.popup-content input, .popup-content textarea {
+  width:100%;
+}
+.close-btn {
+  background: #ffffff;
+  color: #0a6f37;
+  border: none;
+  padding: 6px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.close-btn:hover {
+  background: #e2e2e2;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const ctaBtn = document.querySelector('.cta');
+  const joinPopup = document.getElementById('joinPopup');
+  const joinForm = document.getElementById('joinForm');
+
+  if(ctaBtn && joinPopup){
+    ctaBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      joinPopup.style.display = 'flex';
+    });
+  }
+
+  window.closeJoinPopup = function(){
+    joinPopup.style.display = 'none';
+  }
+
+  if(joinForm){
+    joinForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Cảm ơn bạn đã tham gia ReWild! Chúng tôi sẽ liên hệ với bạn sớm.');
+      closeJoinPopup();
+      joinForm.reset();
+    });
+  }
+});
+</script>
+
+<body>
+  
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo" style="background:none;padding:0">
+  <!-- CHÈN LOGO TẠI ĐÂY -->
+  <img src="/logo.png" alt="Logo" style="height: 80px; width:auto;" />
+</div>
+        <div class="muted"></div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="/debiug.html">Trang chủ</li>
+          <li><a href="/vechungtoi.html">Về chúng tôi</a></li>
+          <li><a href="/chuongtrinh.html">Chương trình</a></li>
+          <li><a href="/tintuc.html">Tin tức</a></li>
+          <li><a href="/quantam.html">Quan Tâm</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="muted" href="#">Quyên góp</a>
+        <a class="cta" href="#">Tham gia</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <!-- EDIT: Replace data-img value with your hero image path -->
+      <div class="bg" style="background-image:url('/Screenshot\ 2025-11-07\ at\ 08.36.54.png')" data-img="images/hero-placeholder.jpg"></div>
+      <div class="content">
+        <div class="eyebrow">Nhiệm vụ</div>
+        <h1><!-- EDIT: Hero title -->Thành lập đội nhóm tìm kiếm và bảo tồn sinh vật.</h1>
+        <p><!-- EDIT: short hero subtitle --> Trên thế giới đang có hàng ngàn loài động thực vật đang trên bờ vực tuyệt chủng. Thực hiện hành động của bạn ngay bây giờ.</p>
+        <div class="actions">
+          <a class="btn-primary" href="#">Đội ngũ</a>
+          <a style="padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font-weight:700" href="/vechungtoi.html">Tìm hiểu thêm</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <section class="grid" aria-label="Programs">
+      <article class="card">
+        <div class="thumb" style="background-image:url('/Screenshot\ 2025-11-07\ at\ 08.41.05.png');background-size:cover;background-position:center" data-img="images/program1.jpg"></div>
+        <div class="body">
+          <h3>Giới thiệu loài cá đuối đại dương</h3>
+          <p class="muted">Cá đuối xuất hiện từ cách đây hàng trăm triệu năm, cùng thời với những loài cá voi cổ đại của đại dương. Chúng có chung tổ tiên với cá mập và dần tiến hóa thành dạng cơ thể dẹt đặc trưng để sống sát đáy biển.Qua thời gian, cá đuối phát triển nhiều loài khác nhau, thích nghi với môi trường nhờ khả năng ngụy trang và cấu trúc cơ thể linh hoạt, trở thành một nhóm sinh vật biển đa dạng và tồn tại bền vững đến ngày nay. <!-- EDIT: Replace text --></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" style="background-image:url('/Screenshot\ 2025-11-14\ at\ 08.11.46.png');background-size:cover;background-position:center" data-img="images/program2.jpg"></div>
+        <div class="body">
+          <h3>Bò tót Nam Phi</h3>
+          <p class="muted">Bò tót Nam Phi, hay trâu rừng châu Phi (Cape buffalo – Syncerus caffer), là một trong những loài thú lớn nổi bật nhất của lục địa này. Lịch sử tiến hóa của chúng bắt nguồn từ hàng triệu năm trước, phát triển từ các loài trâu cổ đại thuộc họ Bovidae. Qua thời gian, bò tót Nam Phi thích nghi với môi trường savanna khô nóng, hình thành cơ thể to khỏe, sừng lớn và tính bầy đàn mạnh mẽ để chống lại thú săn mồi.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" style="background-image:url('/Screenshot\ 2025-11-14\ at\ 08.12.55.png');background-size:cover;background-position:center" data-img="images/program3.jpg"></div>
+        <div class="body">
+          <h3>Cá voi xanh</h3>
+          <p class="muted">Cá voi xanh (Balaenoptera musculus) là loài động vật lớn nhất từng tồn tại trên Trái Đất. Lịch sử tiến hóa của chúng bắt đầu từ khoảng 50 triệu năm trước, khi tổ tiên của cá voi là những động vật có vú sống trên cạn dần thích nghi với đời sống dưới nước. Qua hàng triệu năm, nhóm cá voi tấm sừng hàm (baleen whales) xuất hiện, phát triển kích thước lớn nhờ nguồn thức ăn dồi dào là sinh vật phù du và nhuyễn thể.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TWO COLUMN -->
+    <section class="two-col">
+      <div>
+        <h2>Cách để tiếp cận chúng tôi</h2>
+        <p class="muted">Tìm hiểu thêm về chính sách tuyển dụng. <!-- EDIT: Replace with your copy --></p>
+        <ul>
+          <li>Có nhiều năm kinh nghiệm về lĩnh vực môi trường</li>
+          <li>Có bằng thạc sĩ hoặc tiến sĩ</li>
+          <li>Có sức khoẻ tốt để di chuyển nhiều nơi</li>
+        </ul>
+      </div>
+      <div class="media" style="background-image:url('/join\ with\ us.png');background-size:cover;background-position:center" data-img="images/about.jpg"></div>
+    </section>
+
+    <!-- CTA BANNER -->
+  
+   <section class="cta-banner">
+  <div>
+    <strong>Đừng bõ lỡ - cập nhật tin tức mới nhất qua email</strong>
+    <div class="muted">Những câu chuyện, cập nhật, và các cách để giúp đỡ.</div>
+  </div>
+
+  <form id="subscribeForm">
+    <input type="email" placeholder="Email address" required />
+    <button class="btn-primary" type="submit">Subscribe</button>
+  </form>
+</section>
+<section id="ctaEmail" class="cta-banner"></section>
+<!-- Popup cảm ơn -->
+<div id="thankYouPopup" class="popup">
+  <div class="popup-content">
+    <p><strong>Cảm ơn bạn đã đăng ký để nhận tin tức qua Email!</strong></p>
+    <button class="close-btn" onclick="closePopup()">Đóng</button>
+  </div>
+</div>
+
+<style>
+  /* Popup overlay */
+  .popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+
+  /* Popup content */
+  .popup-content {
+    background: #0a6f37; /* xanh lá đậm */
+    color: #fff; /* chữ trắng */
+    padding: 40px 50px; /* popup to hơn */
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+
+  .popup-content p {
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  /* Nút đóng */
+  .close-btn {
+    background: #ffffff;
+    color: #0a6f37;
+    border: none;
+    padding: 10px 22px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+
+  .close-btn:hover {
+    background: #e2e2e2;
+  }
+</style>
+
+<script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("thankYouPopup").style.display = "flex";
+  });
+
+  function closePopup() {
+    document.getElementById("thankYouPopup").style.display = "none";
+  }
+</script>
+    <!-- LATEST NEWS CARDS (reusable) -->
+    <section style="margin-top:28px">
+      <h2>Đồng hành cùng chúng tôi</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb" style="background-image:url('/Sunni\ Fass.png');background-size:cover;background-position:center" data-img="images/news1.jpg"></div>
+          <div class="body">
+            <h3>Sunni Fass</h3>
+            <p class="muted">Tiến sĩ, Dân tộc âm nhạc học, Đại học Indiana Bloomington
+Cử nhân, Tiếng Anh, Đại học William and Mary.
+
+Sunni Fass quản lý các dịch vụ tài trợ và hợp đồng của Re:wild, bao gồm hỗ trợ nội bộ và đối tác cho việc quản lý các khoản tài trợ phức tạp từ Hoa Kỳ, EU và các nhà tài trợ chính phủ khác. Cô làm việc chặt chẽ với nhóm Vận hành, các quản lý dự án từ khắp tổ chức và các bên nhận tài trợ của Re:wild để đảm bảo tuân thủ các thỏa thuận tài trợ và triển khai suôn sẻ các khía cạnh hành chính của các khoản tài trợ.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb" style="background-image:url('/Ashley\ Brooks\,\ Ph.D..png');background-size:cover;background-position:center" data-img="images/news2.jpg"></div>
+          <div class="body">
+            <h3>Ashley Brooks, Ph.D.</h3>
+            <p class="muted">Tiến sĩ Ashley Brooks là Giám đốc khu vực Châu Á của Re:wild, lãnh đạo tất cả các chương trình của Re:wild nhằm ngăn chặn sự tuyệt chủng của các loài trong khu vực, hỗ trợ những người bảo vệ bảo tồn khu vực, tăng cường công việc của các đối tác trong khu vực và mở rộng quy mô hoạt động trên khắp các cảnh quan ưu tiên của Re:wild tại Dãy núi Annamite và các đảo có đa dạng sinh học cực lớn là Sumatra, Borneo, Sulawesi, Mindoro và New Guinea.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb" style="background-image:url('/Dirck\ Byler.png');background-size:cover;background-position:center" data-img="images/news3.jpg"></div>
+          <div class="body">
+            <h3>Dirck Byler</h3>
+            <p class="muted">Dirck tập trung vào việc bảo tồn các loài vượn lớn trên toàn thế giới với vai trò Phó Chủ tịch Bộ phận Vượn lớn thuộc Nhóm Chuyên gia Linh trưởng của IUCN. Ông dành thời gian phát triển sự hợp tác và năng lực trong cộng đồng vượn lớn nhằm đối phó với các mối đe dọa từ việc phá hủy môi trường sống, săn bắt động vật hoang dã trái phép, các bệnh liên quan đến động vật hoang dã như Ebola, và nạn buôn bán trái phép vượn sống và các bộ phận của chúng. Điều này bao gồm việc hợp tác với các đối tác để đạt được sự đồng thuận về các địa điểm ưu tiên, hành động và các phương pháp thực hành tốt nhất cho việc bảo tồn khỉ đột, tinh tinh, bonobo và đười ươi.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong>ReWild</strong>
+          <p class="muted">Hành trình tái tạo sự sống tự nhiên. <!-- EDIT --></p>
+        </div>
+        <div>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="muted">Hello@rewild.org<br/>+84 123 456 789</p>
+        </div>
+      </div>
+      <div style="margin-top:18px;color:var(--muted)">© <span id="year"></span> ReWild — All rights reserved</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if(toggle){
+      toggle.addEventListener('click', ()=>{
+        const open = navUl.style.display === 'flex';
+        navUl.style.display = open ? 'none' : 'flex';
+        toggle.setAttribute('aria-expanded', String(!open));
+      })
+    }
+  </script>
+</body>
+<script>
+  // Lấy nút "Thực hiện" trong hero
+  const scrollBtn = document.querySelector('.hero .btn-primary');
+
+  if(scrollBtn){
+    scrollBtn.addEventListener('click', function(e){
+      e.preventDefault(); // tránh reload hoặc link mặc định
+      const ctaSection = document.getElementById('ctaEmail');
+      if(ctaSection){
+        // Cuộn mượt đến section CTA
+        ctaSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+</script>
+
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ReWild — About (simplified)</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #0C6035;    /* primary green */
+      --accent-2: #05472C;  /* darker green */
+      --muted: #6E7571;
+      --bg: #ffffff;
+      --card-bg: #f7fbf8;
+      --radius: 12px;
+      --max-w: 1100px;
+      --ff: 'Public Sans', system-ui, Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      color:#111;
+      background: #f2f6f4;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .container{
+      max-width:var(--max-w);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* NAV */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:10px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:150px;height:44px;display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;border-radius:8px;font-weight:700;
+    }
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0;align-items:center}
+    nav a{color:var(--accent-2);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{background:rgba(5,71,44,0.06)}
+
+    /* Mobile toggle */
+    .menu-toggle{display:none;font-size:22px;background:none;border:0}
+    @media (max-width:880px){
+      nav ul{display:none;position:absolute;right:28px;top:64px;background:white;padding:12px;border-radius:10px;box-shadow:0 8px 24px rgba(10,20,10,0.08)}
+      .menu-toggle{display:block}
+    }
+
+    /* HERO */
+    .hero{
+      border-radius:14px;
+      overflow:hidden;
+      margin:18px 0 36px 0;
+      min-height:360px;
+      display:grid;
+      grid-template-columns: 1fr 460px;
+      gap:24px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(5,71,44,0.95), rgba(12,96,53,0.92));
+      color:white;
+      padding:40px;
+    }
+    .hero h1{font-size:36px;line-height:1.05;margin:0 0 12px 0}
+    .hero p{margin:0 0 18px 0;opacity:0.95;font-size:16px}
+    .hero .cta{display:inline-block;background:var(--accent);padding:12px 18px;border-radius:10px;font-weight:700;color:#fff}
+    .hero .ghost{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);margin-left:10px;color:rgba(255,255,255,0.95);font-weight:700}
+
+    .hero .media{
+      border-radius:12px;
+      min-height:240px;
+      background-image: url('/bt10/Screenshot\ 2025-11-14\ at\ 08.11.46.png');
+      background-size:cover;background-position:center;
+      box-shadow:0 18px 40px rgba(2,10,6,0.35);
+    }
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; padding:28px}
+      .hero .media{order:-1;height:180px}
+    }
+
+    /* ABOUT */
+    .section{background:white;border-radius:12px;padding:26px;margin-bottom:26px;box-shadow:0 6px 18px rgba(10,20,10,0.04)}
+    .section h2{color:var(--accent-2);margin-top:0}
+    .muted{color:var(--muted)}
+
+    /* VALUES GRID */
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .value{
+      background:var(--card-bg);
+      padding:18px;border-radius:10px;
+      min-height:120px;display:flex;flex-direction:column;gap:8px;
+    }
+    .value strong{color:var(--accent-2)}
+    @media (max-width:920px){.values{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.values{grid-template-columns:1fr}}
+
+    /* TEAM */
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .person{background:#fff;padding:14px;border-radius:10px;text-align:center;box-shadow:0 6px 18px rgba(5,30,10,0.03)}
+    .avatar{height:120px;width:120px;border-radius:999px;margin:0 auto 12px;background:#e6efe9;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent-2)}
+    .person h4{margin:8px 0 4px 0}
+    .person p{margin:0;color:var(--muted);font-size:14px}
+    @media (max-width:920px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.team-grid{grid-template-columns:1fr}}
+
+    /* FOOTER */
+    footer{margin-top:24px;padding:26px 18px;text-align:center;color:var(--muted);font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* utility */
+    a.button-like{cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="small muted"></div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="#about" class="button-like"></a></li>
+          <li><a href="#work" class="button-like"></a></li>
+          <li><a href="#team" class="button-like"></a></li>
+          <li><a href="#support" class="button-like"></a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div>
+        <div class="eyebrow" style="opacity:0.9;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px;margin-bottom:14px">About us</div>
+        <h1>Khôi phục cảnh quan hoang dã — bảo tồn hệ sinh thái</h1>
+        <p class="muted">Chúng tôi làm việc để trả lại không gian sống cho động vật, phục hồi rừng và kết nối cộng đồng với tự nhiên.</p>
+        <div style="margin-top:16px">
+          <a class="cta button-like" href="#support">Tham gia</a>
+          <a class="ghost button-like" href="#work">Tìm hiểu thêm</a>
+        </div>
+      </div>
+      <div class="media" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>Về chúng tôi</h2>
+      <p class="muted">ReWild là tổ chức phi lợi nhuận hoạt động khắp các khu vực để khôi phục hệ sinh thái, tái tạo môi trường sống cho các loài hoang dã và xây dựng các mô hình quản lý tự nhiên bền vững.</p>
+
+      <div class="values" aria-label="Our values">
+        <div class="value">
+          <strong>Phục hồi tự nhiên</strong>
+          <div class="muted">Ưu tiên giải pháp dựa trên thiên nhiên và phục hồi bằng quy mô cảnh quan.</div>
+        </div>
+        <div class="value">
+          <strong>Khoa học & dữ liệu</strong>
+          <div class="muted">Dự án được thiết kế dựa trên bằng chứng khoa học và theo dõi lâu dài.</div>
+        </div>
+        <div class="value">
+          <strong>Cộng đồng</strong>
+          <div class="muted">Hợp tác với cộng đồng địa phương để đảm bảo lợi ích chung.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section id="work" class="section">
+      <h2>Những gì chúng tôi làm</h2>
+      <div class="muted">Một số chương trình chính, làm việc trên quy mô lớn để tạo ảnh hưởng lâu dài.</div>
+
+      <div class="team-grid" style="margin-top:18px">
+         <img src="/bt10/forest.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+        <div class="person">
+          <div class="avatar">IMG</div>
+          <h4>Phục hồi rừng</h4>
+          <p class="muted">Trồng cây, chống xói mòn và tái tạo hành lang sinh thái.</p>
+        </div>
+ <img src="/bt10/forest.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+        <div class="person">
+          <div class="avatar">IMG</div>
+          <h4>Bảo vệ động vật</h4>
+          <p class="muted">Giám sát loài, giảm xung đột và tạo vùng an toàn.</p>
+        </div>
+ <img src="/bt10/forest.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+        <div class="person">
+          <div class="avatar">IMG</div>
+          <h4>Giáo dục & cộng đồng</h4>
+          <p class="muted">Tăng cường nhận thức và đào tạo người dân địa phương.</p>
+        </div>
+      </div>
+    </section>
+    <div class="avatar">
+ 
+
+
+    <!-- TEAM -->
+    <section id="team" class="section" aria-label="Team">
+      <h2>Đội ngũ</h2>
+      <div class="muted">Một đội ngũ nhỏ nhưng gắn kết — quản lý dự án, chuyên gia sinh thái và cộng tác viên.</div>
+
+      <div class="team-grid" style="margin-top:18px">
+        <div class="person">
+          <div class="avatar">AH</div>
+          <h4>Nguyễn A — Giám đốc</h4>
+          <p class="muted">Chiến lược & hợp tác</p>
+        </div>
+
+        <div class="person">
+          <div class="avatar">BT</div>
+          <h4>Trần B — Sinh thái học</h4>
+          <p class="muted">Thiết kế dự án & đánh giá sinh thái</p>
+        </div>
+
+        <div class="person">
+          <div class="avatar">CV</div>
+          <h4>Võ C — Cộng đồng</h4>
+          <p class="muted">Hợp tác cộng đồng & truyền thông</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="section">
+      <h2>Hỗ trợ chúng tôi</h2>
+      <p class="muted">Bạn có thể quyên góp, tham gia tình nguyện hoặc theo dõi cập nhật.</p>
+      <div style="margin-top:12px">
+        <!-- ví dụ link: đổi href thành trang bạn muốn -->
+        <a class="cta button-like" href="donate.html" style="margin-right:12px;display:inline-block" title="Mở trang Donate">Quyên góp</a>
+        <a class="ghost button-like" href="join.html" style="display:inline-block" title="Mở trang Join">Tham gia</a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> ReWild — All rights reserved
+    </footer>
+  </div>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if(toggle){
+      toggle.addEventListener('click', ()=>{
+        const isOpen = navUl.style.display === 'flex';
+        navUl.style.display = isOpen ? 'none' : 'flex';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+
+    // pointer + open in new tab behaviour for .button-like (optional)
+    document.addEventListener('click', function(e){
+      const a = e.target.closest && e.target.closest('a.button-like');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(!href) return;
+      // preserve anchors inside page
+      if(href.startsWith('#')) return;
+      // open in new tab
+      window.open(href, '_blank', 'noopener,noreferrer');
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
